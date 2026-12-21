@@ -159,8 +159,16 @@ internal class Program
         // TODO:
         // Lägg till minst 10 produkter i products-dictionaryn.
         // Välj egna koder, namn, priser och lagersaldon.
-
-
+        products["COFFEE"] = new Product("COFFEE", "Coffee", 1.00m, 100);
+        products["TEA"] = new Product("TEA", "Tea", 2.00m, 100);
+        products["MILK"] = new Product("MILK", "Milk", 3.00m, 100);
+        products["BUTTER"] = new Product("BUTTER", "Butter", 4.00m, 100);
+        products["SUGAR"] = new Product("SUGAR", "Sugar", 5.00m, 100);
+        products["HONEY"] = new Product("HONEY", "Honey", 6.00m, 100);
+        products["CHICKEN"] = new Product("CHICKEN", "Chicken", 7.00m, 100);
+        products["EGG"] = new Product("EGG", "Egg", 8.00m, 100);
+        products["PUDDING"] = new Product("PUDDING", "Pudding", 9.00m, 100);
+        products["CREAM"] = new Product("CREAM", "Cream", 10.00m, 100);
     }
 
     static void PrintProducts()
