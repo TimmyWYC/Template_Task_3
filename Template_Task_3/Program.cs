@@ -28,7 +28,7 @@ internal class Program
 
         bool running = true;
 
-       do
+        do
         {
             PrintMenu();
 
@@ -130,7 +130,7 @@ internal class Program
             Console.ReadKey();
             Console.Clear();
         }
-        while(running);
+        while (running);
     }
 
     static void PrintMenu()
@@ -207,11 +207,11 @@ internal class Program
         string productCode = "";
         Console.Write("Ange produktkod: ");
         productCode = Console.ReadLine() ?? string.Empty;
-        
-        if(products.TryGetValue(productCode.ToUpper(), out var product))
+
+        if (products.TryGetValue(productCode.ToUpper(), out var product))
         {
             Console.WriteLine($"Product {product}");
-        } 
+        }
         else
         {
             Console.WriteLine($"Produkten {productCode} saknas");
@@ -263,7 +263,6 @@ internal class Program
 
     static void ChangeStock()
     {
-        Console.WriteLine("TODO: Implementera ChangeStock.");
         // TODO:
         // Läs in produktkod.
         // Slå upp produkten med TryGetValue.
@@ -272,7 +271,28 @@ internal class Program
         // Ändra produktens Stock. Validera även i product
         // 
         // Logga ändringen.
+        string productCode = "";
+        int productStock = 0;
 
+        productCode = InputHelpers.ReadString("Ange produktens produktkoden du vill fylla på: ").ToUpper();
+        if (!products.TryGetValue(productCode, out var product))
+        {
+            Console.WriteLine($"Produkten {productCode} saknas");
+            return;
+        }
+
+        do
+        {
+            productStock = InputHelpers.ReadInt("Ange hur mycket det finns i lagger: ");
+            if (productStock < 0)
+            {
+                Console.WriteLine("Lagger kan inte vara negativt");
+            }
+        }
+        while (productStock < 0);
+
+        product.Stock = productStock;
+        logMessages.Add($"ändrade lagger saldo för {productCode}");
     }
 
     static decimal GetPriceBad(string code)
@@ -328,7 +348,7 @@ internal class Program
     static void AddCustomerToQueue()
     {
         Console.WriteLine("TODO: Implementera AddCustomerToQueue.");
-        
+
         // TODO:
         // Läs in kundens namn (använd InputHelpers.ReadString).
         // Skapa ett Customer-objekt med namnet.
@@ -344,7 +364,7 @@ internal class Program
     static void ServeNextCustomer()
     {
         Console.WriteLine("TODO: Implementera ServeNextCustomer.");
-        
+
         // TODO:
         // Kontrollera om customerQueue är tom — skriv meddelande om den är det.
         // Om den inte är tom:
@@ -630,7 +650,7 @@ internal class Program
             Console.WriteLine("Strängen är INTE välformad.");
         }
 
-        
+
     }
 
     static bool CheckParentheses(string text)
