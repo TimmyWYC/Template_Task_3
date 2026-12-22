@@ -1,4 +1,5 @@
-﻿using Template_Task_3.DemoClasses;
+﻿using System.Diagnostics.Tracing;
+using Template_Task_3.DemoClasses;
 using Template_Task_3.Helpers;
 using Template_Task_3.StackAndHeap;
 
@@ -197,21 +198,28 @@ internal class Program
 
     static void FindProduct()
     {
-        Console.Write("Ange produktkod: ");
-        
-
         // TODO:
         // Hämta produktens code
         // Gör koden till stora bokstäver med .ToUpper()
         // Slå upp produkten med TryGetValue
         // Om produkten finns, skriv ut den.
         // Om produkten saknas, skriv ett felmeddelande.
-
-        Console.WriteLine("TODO: Implementera FindProduct.");
+        string productCode = "";
+        Console.Write("Ange produktkod: ");
+        productCode = Console.ReadLine() ?? string.Empty;
+        
+        if(products.TryGetValue(productCode.ToUpper(), out var product))
+        {
+            Console.WriteLine($"Product {product}");
+        } 
+        else
+        {
+            Console.WriteLine($"Produkten {productCode} saknas");
+        }
 
         // Fråga:
         // Varför är TryGetValue bättre än att skriva products[code] direkt?
-        Console.WriteLine("Svar: TODO - skriv ditt svar här");
+        Console.WriteLine("Svar: Man vet inte om den angivna produktkod finns eller inte, så för att undvika krascher använder vi TryGetValue.");
     }
 
     static void AddProduct()
