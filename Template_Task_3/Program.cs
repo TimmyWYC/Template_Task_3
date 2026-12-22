@@ -224,8 +224,6 @@ internal class Program
 
     static void AddProduct()
     {
-        Console.WriteLine("TODO: Implementera AddProduct.");
-      
         // TODO:
         // Läs in produktkod.
         // Gör produktkoden till stora bokstäver med .ToUpper().
@@ -236,10 +234,31 @@ internal class Program
         // Skapa ett Product-objekt.
         // Lägg till produkten i products-dictionaryn.
         // Lägg till ett loggmeddelande i logMessages.
+        string productCode = "";
+        string productName = "";
+        decimal productPrice = 0;
+        int productStock = 0;
+
+        Console.WriteLine("Ange produktkoden du vill lägga till");
+        productCode = (Console.ReadLine() ?? string.Empty).ToUpper();
+
+        if (products.ContainsKey(productCode))
+        {
+            Console.WriteLine("Produkten finns redan");
+        }
+        else
+        {
+            productName = InputHelpers.ReadString("Ange produkt namn: ");
+            productPrice = InputHelpers.ReadDecimal("Ange produkt pris: ");
+            productStock = InputHelpers.ReadInt("Ange antal produkt i lager: ");
+
+            products[productCode.ToUpper()] = new Product(productCode, productName, productPrice, productStock);
+            logMessages.Add($"Lade till produkten {productCode}");
+        }
 
         // Fråga:
         // Vad är nyckeln och vad är värdet i products?
-        Console.WriteLine("Svar: TODO - skriv ditt svar här");
+        Console.WriteLine("Svar: Nyckeln är den unika identifieraren och värdet är datan");
     }
 
     static void ChangeStock()
