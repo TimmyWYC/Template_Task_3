@@ -173,19 +173,26 @@ internal class Program
 
     static void PrintProducts()
     {
-        Console.WriteLine("=== Produkter ===");
-
         // TODO:
         // Loopa igenom dictionaryn products.
         // Skriv ut varje produkt.
         // Räkna även ut totalt lagervärde.
         // Lagervärde för en produkt:
         // product.Price * product.Stock
+        decimal sumStockValue = 0;
+        Console.WriteLine("=== Produkter ===");
 
+        foreach (var product in products)
+        {
+            sumStockValue += product.Value.Price * product.Value.Stock;
+            Console.WriteLine($"{product.Value.Name + ":",-20} {product.Value.Price + "kr",-10} Lager: {product.Value.Stock,-10} Lagervärde: {product.Value.Price * product.Value.Stock}");
+        }
+
+        Console.WriteLine($"Totalt lagervärde: {sumStockValue}kr");
 
         // Fråga:
         // Varför passar Dictionary bra för ett produktregister?
-        Console.WriteLine("Svar: TODO - skriv ditt svar här");
+        Console.WriteLine("Svar: Dictionary har tidskomplexitet på O(1). Dictionary är unik så inga duplicering. snabba get och set kan göras med Dictionary");
     }
 
     static void FindProduct()
