@@ -418,8 +418,19 @@ internal class Program
         // 3. Stina (2026-05-26 10:03)
         //
         // Tips: foreach fungerar på Queue utan att ta bort elementen.
-
-        Console.WriteLine("TODO: Implementera PrintCustomerQueue.");
+        int index = 1;
+        if (customerQueue.Count != 0)
+        {
+            foreach (var customer in customerQueue)
+            {
+                Console.WriteLine($"{index}. {customer}");
+                index++;
+            }
+        }
+        else
+        {
+            Console.WriteLine("Kön är tom");
+        }
     }
 
     #endregion
