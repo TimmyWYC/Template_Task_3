@@ -329,10 +329,22 @@ internal class Program
         //
         // Jämför sedan de två metoderna — vad händer om du behöver lägga till
         // en femte produkt? Vilken metod är enklare att utöka?
+        var itemPrice= new Dictionary<string, decimal>()
+        {
+            ["KAF"] = 15m,
+            ["KAF"] = 12m,
+            ["KAF"] = 18m,
+            ["KAF"] = 35m,
+        };
+
+        if (itemPrice.TryGetValue(code.ToUpper(), out decimal price))
+        {
+            return price;
+        }
 
         // Fråga:
         // Varför är Dictionary-lösningen bättre än många if/else-satser?
-        Console.WriteLine("Svar: TODO - skriv ditt svar här");
+        Console.WriteLine("Svar: if else är hårdkodat. Dictionary vi kan använda .add och .remove för att ändra listan");
 
         return -1;
     }
