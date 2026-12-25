@@ -370,6 +370,7 @@ internal class Program
         customerQueue.Enqueue(newCustomer);
 
         Console.WriteLine($"{newCustomer.Name} har lagts till i kön, du är på plats {customerQueue.Count}");
+        logMessages.Add($"La till kunden {newCustomer.Name} i kön");
 
         // Fråga:
         // Vad betyder FIFO?
@@ -378,18 +379,28 @@ internal class Program
 
     static void ServeNextCustomer()
     {
-        Console.WriteLine("TODO: Implementera ServeNextCustomer.");
-
         // TODO:
         // Kontrollera om customerQueue är tom — skriv meddelande om den är det.
+
         // Om den inte är tom:
         // Använd Dequeue för att ta bort och hämta den första kunden.
+
         // Skriv ut vilken kund som blev betjänad.
         // Lägg till ett loggmeddelande i logMessages.
+        if (customerQueue.Count != 0) 
+        {
+            Customer currentCustomer = customerQueue.Dequeue();
+            Console.WriteLine($"Serverar {currentCustomer.Name}");
+            logMessages.Add($"Serverar kunden {currentCustomer.Name}");
+        } 
+        else
+        {
+            Console.WriteLine("Kön är tom");
+        }
 
         // Fråga:
         // Varför passar Queue bättre än Stack för en kundkö?
-        Console.WriteLine("Svar: TODO - skriv ditt svar här");
+        Console.WriteLine("Svar: För en Queue är FIFO medans en Stack är FILO");
     }
 
     static void PrintCustomerQueue()
