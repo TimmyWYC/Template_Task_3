@@ -477,10 +477,9 @@ internal class Program
                 product.Stock--;
                 Sale newSale = new Sale(produktkod, product.Name, product.Price, nextCustomer.Name);
                 saleHistory.Push(newSale);
+                logMessages.Add($"La till försäljning av {product.Name} för {nextCustomer.Name} i försäljningshistorik");
             }
         }
-
-        logMessages.Add($"La till försäljning för {nextCustomer.Name} i försäljningshistorik");
 
         // Fråga:
         // Varför sparar vi försäljningar i en Stack?
@@ -553,11 +552,21 @@ internal class Program
         // Om logMessages är tom, skriv "Inga loggmeddelanden finns."
         // Annars: loopa igenom logMessages och skriv ut varje meddelande.
 
-        Console.WriteLine("TODO: Implementera PrintLog.");
+        
+        if (logMessages.Count == 0)
+        {
+            Console.WriteLine("Meddelandeloggen är tom");
+            return;
+        }
+
+        foreach (var log in logMessages)
+        {
+            Console.WriteLine(log);
+        }
 
         // Fråga:
         // Varför passar List bra för loggmeddelanden?
-        Console.WriteLine("Svar: TODO - skriv ditt svar här");
+        Console.WriteLine("Svar: List är bra för a man vill kunna läsa allt utan att tabort nogoting");
     }
 
     static void ListLab()
