@@ -458,11 +458,33 @@ internal class Program
         // Bestäm om kunden ska tas bort från kön efter köp eller inte.
         // Motivera ditt val i kommentar.
 
-        Console.WriteLine("TODO: Implementera SellProduct.");
+        // Eftersome ServeNextCustomer redan Dequeue så behöver inte SellProduct göra det och om kunden vill köpa mer än ett produkt så kan vi använda SellProduct igen.
+
+        Customer nextCustomer;
+        string produktkod = "";
+        if (customerQueue.Count == 0)
+        {
+            Console.WriteLine("Kön är tom");
+            return;
+        }
+        nextCustomer = customerQueue.Peek();
+        produktkod = InputHelpers.ReadString("Ange produktkoden: ").ToUpper();
+
+        if (products.TryGetValue(produktkod, out var product))
+        {
+            if(product.Stock > 0) 
+            { 
+                product.Stock--;
+                Sale newSale = new Sale(produktkod, product.Name, product.Price, nextCustomer.Name);
+                saleHistory.Push(newSale);
+            }
+        }
+
+        logMessages.Add($"La till försäljning för {nextCustomer.Name} i försäljningshistorik");
 
         // Fråga:
         // Varför sparar vi försäljningar i en Stack?
-        Console.WriteLine("Svar: TODO - skriv ditt svar här");
+        Console.WriteLine("Svar: enkelt att tabort om man gör fel för den ligger längst up på stacken");
     }
 
     static void UndoLastSale()
