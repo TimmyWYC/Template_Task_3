@@ -598,14 +598,26 @@ internal class Program
         // TODO:
         // Lägg till minst 4 egna varor med en loop.
         // Skriv ut hela listan.
+        int counter = 0;
+        foreach (var product in products)
+        {
+            shoppingList.Add(product.Value.Name);
+            counter++;
+            if (counter == 4) { break; }
+        }
+
+        foreach (var shopping in shoppingList)
+        {
+            Console.WriteLine(shopping);
+        }
 
         // Fråga 1:
         // Vad betyder Count?
-        Console.WriteLine("Svar 1: TODO - skriv ditt svar här");
+        Console.WriteLine("Svar 1: antal element");
 
         // Fråga 2:
         // Vad betyder Capacity?
-        Console.WriteLine("Svar 2: TODO - skriv ditt svar här");
+        Console.WriteLine("Svar 2: antal element som får plats just nu innan den dubleras");
 
         // Fråga 3:
         // Varför ökar inte Capacity med exakt 1 varje gång?
@@ -613,7 +625,7 @@ internal class Program
 
         // Fråga 4:
         // Minskar Capacity automatiskt när element tas bort?
-        Console.WriteLine("Svar 4: TODO - skriv ditt svar här");
+        Console.WriteLine("Svar 4: För öka med bara 1 varje gång costar för mycket tid medans dubblera är let för datorn att göra");
     }
 
     static void PrintListInfo(List<string> list, string message)
