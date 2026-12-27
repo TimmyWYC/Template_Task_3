@@ -519,12 +519,22 @@ internal class Program
 
     static void ReverseTextLab()
     {
-        Console.WriteLine("=== Stack-labb: vänd text ===");
-        Console.WriteLine("TODO: Implementera ReverseTextLab.");
-
         // TODO:
         // Läs in en text från användaren.
         // Skriv ut texten bakofram använd en lämplig collektion.
+        Stack<char> letters = new Stack<char>();
+        Console.WriteLine("=== Stack-labb: vänd text ===");
+        string text = InputHelpers.ReadString("Ange en text som du vill vända om: ");
+
+        foreach (var letter in text) 
+        { 
+            letters.Push(letter); 
+        }
+
+        while(letters.Count > 0) 
+        { 
+            Console.Write(letters.Pop()); 
+        }
     }
 
     #endregion
