@@ -702,13 +702,11 @@ internal class Program
 
         // Fråga:
         // Varför passar Dictionary bra när vi ska räkna ord?
-        Console.WriteLine("Svar: TODO - skriv ditt svar här");
+        Console.WriteLine("Svar: För Dictionary sparar varje ord engång bara");
     }
 
     static Dictionary<string, int> CountWords(string text)
     {
-        Dictionary<string, int> wordCounts = new Dictionary<string, int>();
-
         // TODO:
         // Dela upp text i ord med string.Split.
         // Separera på: mellanslag (ett eller flera), punkt, !, ?, :, ;
@@ -719,10 +717,25 @@ internal class Program
         // Gör varje ord till gemener med .ToLower() så att "Hej" och "hej" räknas som samma.
         // Om ordet redan finns i wordCounts → öka värdet med 1.
         // Annars → lägg till ordet med värdet 1.
+        Dictionary<string, int> wordCounts = new Dictionary<string, int>();
+        string[] words = text.Split(new char[] { ' ', '.', '!', '?', ':', ';' },StringSplitOptions.RemoveEmptyEntries);
+
+        foreach (string word in words)
+        {
+            string currentWord = word.ToLower();
+            if (wordCounts.ContainsKey(currentWord))
+            {
+                wordCounts[currentWord]++;
+            }
+            else
+            {
+                wordCounts.Add(currentWord, 1);
+            }
+        }
 
         // Fråga:
         // Vad är nyckeln och vad är värdet i wordCounts?
-        Console.WriteLine("Svar: TODO - skriv ditt svar här");
+        Console.WriteLine("Svar: Nyckeln = word, wordCounts how many count of the same word in the text");
 
         return wordCounts;
     }
