@@ -329,7 +329,7 @@ internal class Program
         //
         // Jämför sedan de två metoderna — vad händer om du behöver lägga till
         // en femte produkt? Vilken metod är enklare att utöka?
-        var itemPrice= new Dictionary<string, decimal>()
+        var itemPrice = new Dictionary<string, decimal>()
         {
             ["KAF"] = 15m,
             ["KAF"] = 12m,
@@ -387,12 +387,12 @@ internal class Program
 
         // Skriv ut vilken kund som blev betjänad.
         // Lägg till ett loggmeddelande i logMessages.
-        if (customerQueue.Count != 0) 
+        if (customerQueue.Count != 0)
         {
             Customer currentCustomer = customerQueue.Dequeue();
             Console.WriteLine($"Serverar {currentCustomer.Name}");
             logMessages.Add($"Serverar kunden {currentCustomer.Name}");
-        } 
+        }
         else
         {
             Console.WriteLine("Kön är tom");
@@ -472,8 +472,8 @@ internal class Program
 
         if (products.TryGetValue(produktkod, out var product))
         {
-            if(product.Stock > 0) 
-            { 
+            if (product.Stock > 0)
+            {
                 product.Stock--;
                 Sale newSale = new Sale(produktkod, product.Name, product.Price, nextCustomer.Name);
                 saleHistory.Push(newSale);
@@ -489,8 +489,6 @@ internal class Program
 
     static void UndoLastSale()
     {
-        Console.WriteLine("TODO: Implementera UndoLastSale.");
-
         // TODO:
         // Kontrollera om saleHistory är tom — skriv meddelande om den är det.
         // Om den inte är tom:
@@ -498,10 +496,25 @@ internal class Program
         // Slå upp produkten i products med försäljningens ProductCode.
         // Öka produktens Stock med 1.
         // Logga vad som ångrades i logMessages.
+        Sale undoSale;
+        if (saleHistory.Count == 0)
+        {
+            Console.WriteLine("Försäljningshistorik är tom");
+            return;
+        }
+
+        undoSale = saleHistory.Pop();
+        if (products.TryGetValue(undoSale.ProductCode, out var product))
+        {
+            product.Stock++;
+
+        }
+
+        logMessages.Add($"Köpet för {undoSale.ProductName} har tagits bort för kunden {undoSale.CustomerName}");
 
         // Fråga:
         // Vad betyder LIFO?
-        Console.WriteLine("Svar: TODO - skriv ditt svar här");
+        Console.WriteLine("Svar: Last In First Out");
     }
 
     static void ReverseTextLab()
