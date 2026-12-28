@@ -787,12 +787,39 @@ internal class Program
         // Tips Stack:
         // Stacken håller reda på vilka öppnare du sett men ännu inte stängt.
         // Tänk på vad LIFO innebär här — varför är det precis rätt egenskap för det här problemet?
-        //
+        Stack<char> charStack = new Stack<char>();
+        Dictionary<char, char> parenthesesDictionary = new Dictionary<char, char>();
+        parenthesesDictionary.Add(')', '(');
+        parenthesesDictionary.Add(']', '[');
+        parenthesesDictionary.Add('}', '{');
+        parenthesesDictionary.Add('>', '<');
+
+        foreach (char c in text)
+        {
+            // check if we have a valid open tag if so add it to the stack.
+            if (parenthesesDictionary.ContainsValue(c))
+            {
+                charStack.Push(c);
+            }
+            // check if we have a valid closing tag.
+            // see if the stack is empty if so return false.
+            // see if the last added open tag is matching the closing tag if not return false
+            // if the closing tag is a mtach to the opening tag we remove it from the stack
+            else if (parenthesesDictionary.ContainsKey(c))  
+            {
+                if (charStack.Count == 0 || parenthesesDictionary[c] != charStack.Peek())
+                {
+                    return false;
+                }
+                charStack.Pop();
+            }
+        }
+
         // Fråga:
         // Varför är Dictionary + Stack bättre än bara Stack med if/else för matchningen?
-        Console.WriteLine("Svar: TODO - skriv ditt svar här");
+        Console.WriteLine("Svar: TODO");
 
-        return false;
+        return charStack.Count == 0;
     }
 
     // ============================================================
